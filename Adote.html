@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Adotar - Pata Amiga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<script>
+        // 1. Aplica o tema escuro IMEDIATAMENTE antes da página carregar para evitar tela branca piscando
+        if (localStorage.getItem("modo-contraste") === "ativo") {
+            document.documentElement.classList.add("modo-contraste");
+            
+            // Garante que o 'body' também receba a classe assim que estiver disponível
+            document.addEventListener("DOMContentLoaded", function() {
+                document.body.classList.add("modo-contraste");
+            });
+        }
+
+        // 2. Delegação de Evento Global: Captura o clique no botão mesmo se a navbar carregar atrasada
+        document.addEventListener("click", function(evento) {
+            // Verifica se o elemento clicado foi o botão de contraste (ou um ícone dentro dele)
+            const botaoContraste = evento.target.closest("#btn-contraste");
+            
+            if (botaoContraste) {
+                evento.preventDefault();
+                
+                // Inverte as classes no HTML e no Body
+                const ativouEscuro = document.documentElement.classList.toggle("modo-contraste");
+                document.body.classList.toggle("modo-contraste", ativouEscuro);
+                
+                // Salva permanentemente a escolha no Live Server
+                if (ativouEscuro) {
+                    localStorage.setItem("modo-contraste", "ativo");
+                } else {
+                    localStorage.setItem("modo-contraste", "inativo");
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Placeholder da Barra de Navegação -->
+    <header class="main-header" id="navbar-placeholder"></header>
+
+    <main class="main-content">
+        <section class="content-section">
+            <div class="section-header">
+                <h2><span>A</span> Como funciona a Adoção Responsável</h2>
+                <p>Conheça os critérios legais e as orientações obrigatórias para levar o seu novo amigo para casa.</p>
+            </div>
+
+            <!-- Bloco de Explicação e Requisitos Obrigatórios -->
+            <div class="features-grid" style="grid-template-columns: 1fr; gap: 20px; max-width: 800px; margin: 0 auto;">
+                
+                <div class="feature-box" style="border-left-color: var(--pata-orange);">
+                    <h3> Requisitos Obrigatórios (Critérios Legais)</h3>
+                    <p style="margin-top: 10px; line-height: 1.8;">
+                        Para garantir o bem-estar dos nossos animais resgatados em Joinville, o candidato a tutor deve cumprir rigorosamente as seguintes exigências:
+                    </p>
+                    <ul style="margin-top: 15px; margin-left: 20px; line-height: 2;">
+                        <li><strong>Idade Mínima:</strong> Ter igual ou superior a 21 anos completos.</li>
+                        <li><strong>Documentação Civil:</strong> Apresentação de documento oficial com foto (RG) e inscrição ativa no <strong>CPF</strong>.</li>
+                        <li><strong>Comprovativo de Residência:</strong> Conta de água, luz ou telefone recente em nome do adotante (ou contrato de arrendamento que comprove a autorização para animais).</li>
+                        <li><strong>Estabilidade Financeira:</strong> Capacidade comprovada para arcar com os custos de alimentação, vacinas e cuidados veterinários ao longo da vida do pet.</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box" style="border-left-color: var(--pata-blue);">
+                    <h3> O Passo a Passo do Processo</h3>
+                    <ol style="margin-top: 15px; margin-left: 20px; line-height: 2;">
+                        <li><strong>Escolha no Mural:</strong> Navegue pela nossa galeria e selecione o pet que mais se adapta à sua rotina.</li>
+                        <li><strong>Entrevista de Triagem:</strong> A nossa equipa de proteção animal agendará uma breve conversa para avaliar o perfil e o ambiente da casa.</li>
+                        <li><strong>Assinatura do Termo:</strong> No ato da entrega do animal, será assinado o <em>Termo de Responsabilidade e Guarda Protetora</em>.</li>
+                        <li><strong>Acompanhamento Pós-Adoção:</strong> Enviamos atualizações periódicas para garantir a adaptação mútua.</li>
+                    </ol>
+                </div>
+
+                <!-- Botões de Ação Inferiores -->
+                <div style="display: flex; gap: 12px; margin-top: 20px; justify-content: center;">
+                    <a href="index.html#adotar" class="btn-send" style="text-decoration: none; text-align: center;">Ver Animais Disponíveis</a>
+                    <a href="index.html" class="btn-login btn-pf" style="display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: var(--radius-default);">Voltar ao Início</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+       <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>Associação Pata Amiga Joinville</strong></p>
+            <p>CNPJ Oficial: 24.810.365/0001-92 | E-mail: contato@pataamigajoinville.org</p>
+            <p>Sede Administrativa: Rua Otto Boehm, 420 - América, Joinville - SC, CEP 89201-700</p>
+            <p style="margin-top: 15px; font-size: 12px; opacity: 0.7;">&copy; 2026 Pata Amiga. Todos os direitos reservados à proteção animal e fauna silvestre.</p>
+        </div>
+    </footer>
+
+    <!-- Script de Inicialização da Navbar e do Modo Escuro -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('navbar.html')
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                    document.getElementById('btn-contraste')?.addEventListener('click', () => document.body.classList.toggle('modo-contraste'));
+                });
+        });
+    </script>
+
+    
+</body>
+</html>

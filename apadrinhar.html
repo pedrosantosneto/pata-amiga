@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Apadrinhamento - Pata Amiga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<script>
+        // 1. Aplica o tema escuro IMEDIATAMENTE antes da página carregar para evitar tela branca piscando
+        if (localStorage.getItem("modo-contraste") === "ativo") {
+            document.documentElement.classList.add("modo-contraste");
+            
+            // Garante que o 'body' também receba a classe assim que estiver disponível
+            document.addEventListener("DOMContentLoaded", function() {
+                document.body.classList.add("modo-contraste");
+            });
+        }
+
+        // 2. Delegação de Evento Global: Captura o clique no botão mesmo se a navbar carregar atrasada
+        document.addEventListener("click", function(evento) {
+            // Verifica se o elemento clicado foi o botão de contraste (ou um ícone dentro dele)
+            const botaoContraste = evento.target.closest("#btn-contraste");
+            
+            if (botaoContraste) {
+                evento.preventDefault();
+                
+                // Inverte as classes no HTML e no Body
+                const ativouEscuro = document.documentElement.classList.toggle("modo-contraste");
+                document.body.classList.toggle("modo-contraste", ativouEscuro);
+                
+                // Salva permanentemente a escolha no Live Server
+                if (ativouEscuro) {
+                    localStorage.setItem("modo-contraste", "ativo");
+                } else {
+                    localStorage.setItem("modo-contraste", "inativo");
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <header class="main-header" id="navbar-placeholder"></header>
+
+    <main class="main-content">
+        <section class="content-section">
+            <div class="section-header">
+                <h2><span>B</span> Ficha de Apadrinhamento</h2>
+                <p>Submeta as suas preferências para apoiar o sustento e os cuidados médicos continuados dos animais protegidos da nossa plataforma.</p>
+            </div>
+
+            <form class="app-form" id="form-apadrinhar" style="margin: 0 auto;">
+                <div class="input-block">
+                    <label>Nome Completo do Padrinho/Madrinha</label>
+                    <input type="text" required placeholder="Escreva o seu nome...">
+                </div>
+
+                <div class="input-block">
+                    <label>E-mail de Contacto Direto</label>
+                    <input type="email" required placeholder="exemplo@email.com">
+                </div>
+
+                <div class="input-block">
+                    <label>Modalidade Escolhida para Contribuição</label>
+                    <select required style="padding: 12px; border: 1px solid #ebdcd0; border-radius: var(--radius-default); font-family: inherit; font-size: 14px; background: white;">
+                        <option value="">Selecione...</option>
+                        <option value="f">Apadrinhamento Mensal Financeiro (Ração e Insumos)</option>
+                        <option value="v">Apadrinhamento de Saúde Veterinária (Consultas e Exames)</option>
+                        <option value="a">Apadrinhamento Afetivo (Socialização ao Fim de Semana)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 15px;">
+                    <button type="submit" class="btn-send">Confirmar Envio da Ficha</button>
+                    <a href="index.html#ajudar" class="btn-login btn-pf" style="display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: var(--radius-default);">Voltar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+        <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>Associação Pata Amiga Joinville</strong></p>
+            <p>CNPJ Oficial: 24.810.365/0001-92 | E-mail: contato@pataamigajoinville.org</p>
+            <p>Sede Administrativa: Rua Otto Boehm, 420 - América, Joinville - SC, CEP 89201-700</p>
+            <p style="margin-top: 15px; font-size: 12px; opacity: 0.7;">&copy; 2026 Pata Amiga. Todos os direitos reservados à proteção animal e fauna silvestre.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('navbar.html')
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                    document.getElementById('btn-contraste')?.addEventListener('click', () => document.body.classList.toggle('modo-contraste'));
+                });
+        });
+
+        document.getElementById('form-apadrinhar').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('🎉 Ficha de apadrinhamento submetida com sucesso! A equipa entrará em contacto por e-mail.');
+            window.location.href = 'index.html#ajudar';
+        });
+    </script>
+</body>
+</html>

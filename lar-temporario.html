@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Lar Temporário - Pata Amiga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem("modo-contraste") === "ativo") {
+            document.documentElement.classList.add("modo-contraste");
+            document.addEventListener("DOMContentLoaded", function() {
+                document.body.classList.add("modo-contraste");
+            });
+        }
+    </script>
+    <style>
+        .form-page-wrapper {
+            max-width: 680px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .app-form {
+            background: #ffffff;
+            border: 1px solid #ebdcd0;
+            border-left: 6px solid var(--pata-orange);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(10, 54, 120, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .section-header h2 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            color: #0a3678;
+            font-size: 1.8rem;
+        }
+
+        .section-header p {
+            font-size: 16px;
+        }
+
+        .busca-local-box {
+            background: #fdfdfd;
+            border: 1px dashed var(--pata-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .home-card {
+            background: #fdfcfb;
+            padding: 20px;
+            border: 1px solid #ebdcd0;
+            border-radius: var(--radius-default);
+            margin: 15px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #212529;
+            line-height: 1.7;
+        }
+
+        .input-block {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-block label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0a3678;
+        }
+
+        .input-block input, 
+        .input-block select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ebdcd0;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #212529;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-block input::placeholder {
+            color: #8c96a0;
+        }
+
+        .input-block input:focus, 
+        .input-block select:focus {
+            outline: none;
+            border-color: var(--pata-blue);
+            box-shadow: 0 0 0 3px rgba(10, 54, 120, 0.1);
+        }
+
+        .form-actions-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn-send {
+            font-size: 16px;
+            padding: 14px 28px;
+        }
+
+        .btn-back-style {
+            background: transparent;
+            color: var(--pata-blue);
+            border: 2px solid var(--pata-blue);
+            padding: 13px 26px;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: var(--radius-default);
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            display: inline-block;
+        }
+
+        .btn-back-style:hover {
+            background: var(--pata-blue);
+            color: var(--white);
+        }
+
+        .mensagem-sucesso {
+            display: none;
+            background-color: #e6f4ea;
+            border: 1px solid #34a853;
+            color: #137333;
+            padding: 18px;
+            border-radius: var(--radius-default);
+            margin-bottom: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* AJUSTES NO MODO ESCURO */
+        html.modo-contraste .app-form,
+        body.modo-contraste .app-form {
+            background-color: #161b22 !important;
+            border: 1px solid #30363d !important;
+            border-left: 6px solid var(--pata-orange) !important;
+        }
+
+        html.modo-contraste .section-header h2,
+        html.modo-contraste .input-block label {
+            color: #ffffff !important;
+        }
+
+        html.modo-contraste .section-header p {
+            color: #c9d1d9 !important;
+        }
+
+        html.modo-contraste .busca-local-box {
+            background: #0d1117 !important;
+            border-color: #58a6ff !important;
+        }
+
+        html.modo-contraste .home-card {
+            background: #0d1117 !important;
+            border-color: #30363d !important;
+            color: #c9d1d9 !important;
+        }
+
+        html.modo-contraste .home-card strong {
+            color: #58a6ff !important;
+        }
+
+        html.modo-contraste .input-block input, 
+        html.modo-contraste .input-block select {
+            background-color: #0d1117 !important;
+            border-color: #30363d !important;
+            color: #f0f6fc !important;
+        }
+
+        html.modo-contraste .input-block input::placeholder {
+            color: #484f58 !important;
+        }
+
+        html.modo-contraste .input-block input:focus, 
+        html.modo-contraste .input-block select:focus {
+            border-color: #58a6ff !important;
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15) !important;
+        }
+
+        html.modo-contraste .btn-back-style {
+            border-color: #8b949e !important;
+            color: #ffffff !important;
+        }
+
+        html.modo-contraste .btn-back-style:hover {
+            background-color: #ffffff !important;
+            color: #0d1117 !important;
+        }
+
+        html.modo-contraste .mensagem-sucesso {
+            background-color: #0e2a14 !important;
+            border-color: #238636 !important;
+            color: #3fb950 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header" id="navbar-placeholder"></header>
+
+    <main class="form-page-wrapper">
+        <section class="app-form">
+            <div class="section-header" style="margin-bottom: 35px;">
+                <h2>🏠 Lar Temporário</h2>
+                <p>Preencha os dados abaixo para submeter a sua residência para triagem de acolhimento.</p>
+            </div>
+
+            <div class="busca-local-box">
+                <h3 style="color: var(--pata-blue); font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 15px;">📍 Verificar Lares na Sua Região</h3>
+                <div class="input-block" style="margin-bottom: 15px;">
+                    <label for="filtro-bairro-lar" style="font-size: 14px;">Digite seu bairro para filtrar:</label>
+                    <input type="text" id="filtro-bairro-lar" placeholder="Ex: América, Anita Garibaldi, Vila Nova, Iririú...">
+                </div>
+                
+                <div id="lista-lares-container">
+                    <div class="home-card" data-bairro="america">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Lar Voluntário — Família Souza</strong><br>
+                        📍 Localização: América — Joinville/SC<br>
+                        🐾 Disponibilidade: Apenas Gatos (Até 2 felinos por vez)<br>
+                    </div>
+                    
+                    <div class="home-card" data-bairro="anita garibaldi">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Espaço Protetor — Mariana Reis</strong><br>
+                        📍 Localização: Anita Garibaldi — Joinville/SC<br>
+                        🐾 Disponibilidade: Cães de pequeno a médio porte<br>
+                    </div>
+
+                    <div class="home-card" data-bairro="vila nova">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Chácara Lar Feliz — Família Oliveira</strong><br>
+                        📍 Localização: Vila Nova — Joinville/SC<br>
+                        🐾 Disponibilidade: Cães de grande porte ou ninhadas (Espaço amplo/sitiado)<br>
+                    </div>
+
+                    <div class="home-card" data-bairro="iririu">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Recanto dos Bigodes — Carlos Drummond</strong><br>
+                        📍 Localização: Iririú — Joinville/SC<br>
+                        🐾 Disponibilidade: Espaço adaptado e telado apenas para felinos ariscos ou em tratamento<br>
+                    </div>
+
+                    <div class="home-card" data-bairro="pirabeiraba">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Sítio Solidário — Letícia e Bruno</strong><br>
+                        📍 Localização: Pirabeiraba — Joinville/SC<br>
+                        🐾 Disponibilidade: Aceita cães, gatos e animais de fazenda de pequeno porte resgatados<br>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-mensagem" class="mensagem-sucesso">
+                Cadastro enviado com sucesso! Nossa equipe de proteção entrará em contato via WhatsApp em até 48 horas.
+            </div>
+
+            <form id="formulario-lar" style="border-top: 1px dashed #ebdcd0; padding-top: 30px;">
+                <h3 style="color: var(--pata-blue); font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 25px;">Quero me cadastrar como Lar Temporário</h3>
+                
+                <div class="input-block">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Seu nome completo" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="whatsapp">WhatsApp / Telefone</label>
+                    <input type="tel" id="whatsapp" placeholder="(47) 99999-9999" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="espaco">Possui outros animais em casa atualmente?</label>
+                    <select id="espaco" required>
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="sim">Sim, e são sociáveis</option>
+                        <option value="nao">Não possuo outros animais</option>
+                    </select>
+                </div>
+
+                <div class="input-block">
+                    <label for="preferencia">Preferência de acolhimento:</label>
+                    <select id="preferencia" required>
+                        <option value="" disabled selected>Selecione uma preferência...</option>
+                        <option value="caes">Apenas Cães</option>
+                        <option value="gatos">Apenas Gatos</option>
+                        <option value="ambos">Aceito Ambos</option>
+                    </select>
+                </div>
+
+                <div class="form-actions-row">
+                    <button type="submit" class="btn-send" style="cursor: pointer;">Enviar Cadastro de Lar Temporário</button>
+                    <a href="index.html" class="btn-back-style">Voltar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>Associação Pata Amiga Joinville</strong></p>
+            <p>CNPJ Oficial: 24.810.365/0001-92 | E-mail: contato@pataamigajoinville.org</p>
+            <p>Sede Administrativa: Rua Otto Boehm, 420 - América, Joinville - SC, CEP 89201-700</p>
+            <p style="margin-top: 15px; font-size: 12px; opacity: 0.7;">&copy; 2026 Pata Amiga. Todos os direitos reservados à proteção animal e fauna silvestre.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('filtro-bairro-lar').addEventListener('input', function() {
+            const termoBusca = this.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#lista-lares-container .home-card');
+            
+            cards.forEach(card => {
+                const bairroCard = card.getAttribute('data-bairro');
+                if (bairroCard.includes(termoBusca) || termoBusca === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+                
+                if (localStorage.getItem("modo-contraste") === "ativo") {
+                    const navbarElement = document.querySelector('.main-header');
+                    if(navbarElement) navbarElement.classList.add('modo-contraste');
+                }
+                
+                const btnContraste = document.getElementById('btn-contraste');
+                if (btnContraste) {
+                    btnContraste.addEventListener('click', function() {
+                        const ativo = document.body.classList.toggle('modo-contraste');
+                        document.documentElement.classList.toggle('modo-contraste');
+                        const navbarElement = document.querySelector('.main-header');
+                        if(navbarElement) navbarElement.classList.toggle('modo-contraste');
+                        localStorage.setItem("modo-contraste", ativo ? "ativo" : "inativo");
+                    });
+                }
+            });
+
+        document.getElementById('formulario-lar').addEventListener('submit', function(evento) {
+            evento.preventDefault();
+            document.getElementById('feedback-mensagem').style.display = 'block';
+            this.reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

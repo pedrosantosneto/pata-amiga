@@ -1,0 +1,41 @@
+<!-- ==========================================================================
+     ESTRUTURA COMPLETA DO NAVBAR (SEM SCRIPTS INTERNOS)
+     ========================================================================== -->
+<div class="header-container">
+    <a href="index.html" class="logo-area" title="Pata Amiga - Home">
+        <img src="imagens/PATA AMIGA logo.png" alt="Logótipo Oficial Pata Amiga" class="main-logo-img">
+    </a>
+
+    <nav class="topic-navigation">
+        <a href="Adote.html" class="nav-tab"><span>A</span> Adote seu melhor amigo</a>
+        <a href="index.html#ajudar" class="nav-tab"><span>B</span> Programas de Apoio</a>
+        <a href="index.html#faq" class="nav-tab"><span>C</span> Apoio ao Utilizador</a>
+        <a href="index.html#cadastro" class="nav-tab"><span>D</span> Como Ajudar</a>
+    </nav>
+
+    <div class="utility-actions">
+       
+<!-- INTERRUPTOR COM AS IMAGENS REAIS (CLARO/ESCURO) -->
+<button class="theme-switch-container" id="btn-contraste" title="Alternar Modo Escuro/Claro">
+    <div class="theme-switch-track">
+        <div class="theme-switch-handle">
+            <!-- A imagem que aparece dentro da bolinha depende do modo ativo -->
+            <img src="imagens/Claro.png" alt="Modo Claro" class="switch-img img-claro">
+            <img src="imagens/Escuro.webp" alt="Modo Escuro" class="switch-img img-escuro">
+        </div>
+    </div>
+</button>
+        
+        <!-- Alerta de Pet Perdido -->
+        <div class="lost-pet-alert" id="btn-alerta" onclick="alert('🚨 PLANTÃO PATA AMIGA - PETS PERDIDOS\n\nSe você perdeu seu bichinho ou encontrou um animal desorientado em Joinville, entre em contato imediatamente com a nossa central:\n\n📞 Telefone/Whats: (47) 99999-9999\n✉️ E-mail: alertas@pataamiga.org\n\nNossa equipe fará a divulgação imediata nas redes sociais!')">
+            <span class="alert-dot"></span>
+            🚨 <span class="alert-text-hide">Pet Perdido</span>
+        </div>
+        
+        <button class="icon-btn">🔔</button>
+        <div class="auth-group">
+            <button class="btn-login btn-pf" id="trigger-modal-pf">Cadastrar</button>
+            <button class="btn-login btn-ong" id="trigger-modal-ong">Login </button>
+        </div>
+    </div>
+</div>

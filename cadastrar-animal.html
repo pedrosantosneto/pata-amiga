@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Animal para Adoção - Pata Amiga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem("modo-contraste") === "ativo") {
+            document.documentElement.classList.add("modo-contraste");
+            document.addEventListener("DOMContentLoaded", function() {
+                document.body.classList.add("modo-contraste");
+            });
+        }
+    </script>
+    <style>
+        .form-page-wrapper {
+            max-width: 680px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .app-form {
+            background: #ffffff;
+            border: 1px solid #ebdcd0;
+            border-left: 6px solid var(--pata-orange);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(10, 54, 120, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .section-header h2 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            color: #0a3678;
+            font-size: 1.8rem;
+        }
+
+        .section-header p {
+            font-size: 16px;
+        }
+
+        .busca-local-box {
+            background: #fdfdfd;
+            border: 1px dashed var(--pata-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .animal-card {
+            background: #fdfcfb;
+            padding: 20px;
+            border: 1px solid #ebdcd0;
+            border-radius: var(--radius-default);
+            margin: 15px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #212529;
+            line-height: 1.7;
+        }
+
+        .input-block {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-block label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0a3678;
+        }
+
+        .input-block input, 
+        .input-block select,
+        .input-block textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ebdcd0;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #212529;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-block textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-block input::placeholder,
+        .input-block textarea::placeholder {
+            color: #8c96a0;
+        }
+
+        .input-block input:focus, 
+        .input-block select:focus,
+        .input-block textarea:focus {
+            outline: none;
+            border-color: var(--pata-blue);
+            box-shadow: 0 0 0 3px rgba(10, 54, 120, 0.1);
+        }
+
+        .form-actions-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn-send {
+            font-size: 16px;
+            padding: 14px 28px;
+        }
+
+        .btn-back-style {
+            background: transparent;
+            color: var(--pata-blue);
+            border: 2px solid var(--pata-blue);
+            padding: 13px 26px;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: var(--radius-default);
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            display: inline-block;
+        }
+
+        .btn-back-style:hover {
+            background: var(--pata-blue);
+            color: var(--white);
+        }
+
+        .mensagem-sucesso {
+            display: none;
+            background-color: #e6f4ea;
+            border: 1px solid #34a853;
+            color: #137333;
+            padding: 18px;
+            border-radius: var(--radius-default);
+            margin-bottom: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* SUPORTE AO MODO ESCURO */
+        html.modo-contraste .app-form,
+        body.modo-contraste .app-form {
+            background-color: #161b22 !important;
+            border: 1px solid #30363d !important;
+            border-left: 6px solid var(--pata-orange) !important;
+        }
+
+        html.modo-contraste .section-header h2,
+        html.modo-contraste .input-block label,
+        html.modo-contraste h3 {
+            color: #ffffff !important;
+        }
+
+        html.modo-contraste .section-header p {
+            color: #c9d1d9 !important;
+        }
+
+        html.modo-contraste .busca-local-box {
+            background: #0d1117 !important;
+            border-color: #58a6ff !important;
+        }
+
+        html.modo-contraste .animal-card {
+            background: #0d1117 !important;
+            border-color: #30363d !important;
+            color: #c9d1d9 !important;
+        }
+
+        html.modo-contraste .animal-card strong {
+            color: #58a6ff !important;
+        }
+
+        html.modo-contraste .input-block input, 
+        html.modo-contraste .input-block select,
+        html.modo-contraste .input-block textarea {
+            background-color: #0d1117 !important;
+            border-color: #30363d !important;
+            color: #f0f6fc !important;
+        }
+
+        html.modo-contraste .input-block input::placeholder,
+        html.modo-contraste .input-block textarea::placeholder {
+            color: #484f58 !important;
+        }
+
+        html.modo-contraste .input-block input:focus, 
+        html.modo-contraste .input-block select:focus,
+        html.modo-contraste .input-block textarea:focus {
+            border-color: #58a6ff !important;
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15) !important;
+        }
+
+        html.modo-contraste .btn-back-style {
+            border-color: #8b949e !important;
+            color: #ffffff !important;
+        }
+
+        html.modo-contraste .btn-back-style:hover {
+            background-color: #ffffff !important;
+            color: #0d1117 !important;
+        }
+
+        html.modo-contraste .mensagem-sucesso {
+            background-color: #0e2a14 !important;
+            border-color: #238636 !important;
+            color: #3fb950 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header" id="navbar-placeholder"></header>
+
+    <main class="form-page-wrapper">
+        <section class="app-form">
+            <div class="section-header" style="margin-bottom: 35px;">
+                <h2>🐾 Cadastrar Animal para Adoção</h2>
+                <p>Ajude um peludinho a encontrar um lar! Cadastre os dados dele ou busque animais na sua região.</p>
+            </div>
+
+            <!-- SEÇÃO: ANIMAIS PRÓXIMOS A VOCÊ -->
+            <div class="busca-local-box">
+                <h3 style="color: var(--pata-blue); font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 15px;">📍 Animais Esperando Adoção perto de Você</h3>
+                <div class="input-block" style="margin-bottom: 15px;">
+                    <label for="filtro-bairro-animal" style="font-size: 14px;">Filtrar animais por bairro:</label>
+                    <input type="text" id="filtro-bairro-animal" placeholder="Ex: Aventureiro, Costa e Silva, Centro...">
+                </div>
+                
+                <div id="lista-animais-container">
+                    <div class="animal-card" data-bairro="aventureiro">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Pipoca (Cão, Porte Médio)</strong><br>
+                        📍 Localização atual: Aventureiro — Joinville/SC<br>
+                        ✨ Perfil: Muito dócil, brincalhão e já castrado. Ideal para casas com crianças.<br>
+                    </div>
+                    
+                    <div class="animal-card" data-bairro="costa e silva">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Luna (Gata, Adulta)</strong><br>
+                        📍 Localização atual: Costa e Silva — Joinville/SC<br>
+                        ✨ Perfil: Calma, companheira e acostumada com apartamento (telas obrigatórias).<br>
+                    </div>
+
+                    <div class="animal-card" data-bairro="centro">
+                        <strong style="color: var(--pata-blue); font-size: 17px;">Fred (Cão, Porte Pequeno)</strong><br>
+                        📍 Localização atual: Centro — Joinville/SC<br>
+                        ✨ Perfil: Idoso, dócil, resgatado das ruas. Precisa de um lar tranquilo.<br>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-mensagem-animal" class="mensagem-sucesso">
+                🐾 Animal cadastrado com sucesso! Nossa equipe revisará os dados e fotos antes de publicá-lo permanentemente no mural oficial.
+            </div>
+
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <form id="formulario-animal" style="border-top: 1px dashed #ebdcd0; padding-top: 30px;">
+                <h3 style="color: var(--pata-blue); font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 25px;">Formulário de Cadastro do Animal</h3>
+                
+                <div class="input-block">
+                    <label for="nome-animal">Nome do Animal</label>
+                    <input type="text" id="nome-animal" placeholder="Ex: Max, Mel, Pipoca" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="especie">Espécie</label>
+                    <select id="especie" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="cao">Cão</option>
+                        <option value="gato">Gato</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="input-block">
+                    <label for="porte">Porte</label>
+                    <select id="porte" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio">Médio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+
+                <div class="input-block">
+                    <label for="bairro-animal">Bairro onde o animal está localizado (Joinville)</label>
+                    <input type="text" id="bairro-animal" placeholder="Ex: Costa e Silva, Iririú, Vila Nova" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="descricao">História / Descrição do Temperamento</label>
+                    <textarea id="descricao" placeholder="Conte um pouco sobre ele: se é sociável com outros animais, se já está castrado/vacinado, etc." required></textarea>
+                </div>
+
+                <div class="form-actions-row">
+                    <button type="submit" class="btn-send" style="cursor: pointer;">Cadastrar Animal para Adoção</button>
+                    <a href="index.html" class="btn-back-style">Voltar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>Associação Pata Amiga Joinville</strong></p>
+            <p>CNPJ Oficial: 24.810.365/0001-92 | E-mail: contato@pataamigajoinville.org</p>
+            <p>Sede Administrativa: Rua Otto Boehm, 420 - América, Joinville - SC, CEP 89201-700</p>
+            <p style="margin-top: 15px; font-size: 12px; opacity: 0.7;">&copy; 2026 Pata Amiga. Todos os direitos reservados à proteção animal e fauna silvestre.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script do Filtro de Animais por Bairro
+        document.getElementById('filtro-bairro-animal').addEventListener('input', function() {
+            const termoBusca = this.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#lista-animais-container .animal-card');
+            
+            cards.forEach(card => {
+                const bairroCard = card.getAttribute('data-bairro');
+                if (bairroCard.includes(termoBusca) || termoBusca === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Carrega a Navbar Comum
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+                
+                if (localStorage.getItem("modo-contraste") === "ativo") {
+                    const navbarElement = document.querySelector('.main-header');
+                    if(navbarElement) navbarElement.classList.add('modo-contraste');
+                }
+                
+                const btnContraste = document.getElementById('btn-contraste');
+                if (btnContraste) {
+                    btnContraste.addEventListener('click', function() {
+                        const ativo = document.body.classList.toggle('modo-contraste');
+                        document.documentElement.classList.toggle('modo-contraste');
+                        const navbarElement = document.querySelector('.main-header');
+                        if(navbarElement) navbarElement.classList.toggle('modo-contraste');
+                        localStorage.setItem("modo-contraste", ativo ? "ativo" : "inativo");
+                    });
+                }
+            });
+
+        // Envio Simulado do Formulário
+        document.getElementById('formulario-animal').addEventListener('submit', function(evento) {
+            evento.preventDefault();
+            document.getElementById('feedback-mensagem-animal').style.display = 'block';
+            this.reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pata Amiga - Plataforma de Proteção Animal de Joinville</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // 1. Aplica o tema escuro IMEDIATAMENTE antes da página carregar para evitar tela branca piscando
+        if (localStorage.getItem("modo-contraste") === "ativo") {
+            document.documentElement.classList.add("modo-contraste");
+            
+            // Garante que o 'body' também receba a classe assim que estiver disponível
+            document.addEventListener("DOMContentLoaded", function() {
+                document.body.classList.add("modo-contraste");
+            });
+        }
+
+        // 2. Delegação de Evento Global: Captura o clique no botão mesmo se a navbar carregar atrasada
+        document.addEventListener("click", function(evento) {
+            // Verifica se o elemento clicado foi o botão de contraste (ou um ícone dentro dele)
+            const botaoContraste = evento.target.closest("#btn-contraste");
+            
+            if (botaoContraste) {
+                evento.preventDefault();
+                
+                // Inverte as classes no HTML e no Body
+                const ativouEscuro = document.documentElement.classList.toggle("modo-contraste");
+                document.body.classList.toggle("modo-contraste", ativouEscuro);
+                
+                // Salva permanentemente a escolha no Live Server
+                if (ativouEscuro) {
+                    localStorage.setItem("modo-contraste", "ativo");
+                } else {
+                    localStorage.setItem("modo-contraste", "inativo");
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <header class="main-header" id="navbar-placeholder"></header>
+
+    <section class="search-filter-section">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="🔍 Pesquise por nome do pet...">
+            
+            <div class="filters-row">
+                <select id="filter-especie">
+                    <option value="">Todas as Espécies</option>
+                    <option value="cao">Cão</option>
+                    <option value="gato">Gato</option>
+                </select>
+
+                <select id="filter-porte">
+                    <option value="">Todos os Portes</option>
+                    <option value="pequeno">Porte Pequeno</option>
+                    <option value="medio">Porte Médio</option>
+                    <option value="grande">Porte Grande</option>
+                </select>
+
+                <select id="filter-idade">
+                    <option value="">Todas as Idades</option>
+                    <option value="filhote">Filhote</option>
+                    <option value="adulto">Adulto</option>
+                    <option value="senior">Sénior</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        
+        <section class="content-section" id="adotar">
+            <div class="section-header">
+                <h2><span>A</span> Adote seu melhor amigo</h2>
+                <p>Encontre o companheiro ideal na região de Joinville.</p>
+            </div>
+
+            <div class="pet-grid" id="pet-grid-placeholder"></div>
+        </section>
+  
+        <!-- SEÇÃO B: PROGRAMAS DE APOIO -->
+        <section id="ajudar" class="content-section highlight-bg">
+            <div class="section-header">
+                <h2><span>B</span> Programas de Apoio</h2>
+                <p>Ações complementares para suporte, manutenção e apadrinhamento da vida animal doméstica.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Caixa de Apadrinhamento Unificada -->
+                <div class="feature-box programmatic-box">
+                    <div>
+                        <h3>Projeto Cãofilhado & Gateado</h3>
+                        <p>Gostou dos nossos animais acolhidos mas não pode adotar de forma definitiva no momento?</p>
+                        <p style="margin-top: 8px; font-size: 14px; color: #5c646c;">Você pode tornar-se o padrinho ou a madrinha dele, sabia?</p>
+                    </div>
+                    <a href="apadrinhar.html" class="btn-send redirection-btn">Clique aqui e saiba mais ➔</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO C: APOIO AO UTILIZADOR -->
+        <section id="faq" class="content-section">
+            <div class="section-header">
+                <h2><span>C</span> Apoio ao Utilizador</h2>
+                <p>Informações normativas, suporte logístico, telefones úteis e orientações de segurança regional.</p>
+            </div>
+            <div class="accordion-container">
+                <!-- Item 1: Fauna Silvestre -->
+                <details class="accordion-item">
+                    <summary>Quais os procedimentos legais ao encontrar fauna silvestre ferida?</summary>
+                    <p>Não deve tentar manipular, alimentar ou capturar o animal para evitar acidentes. Em Joinville/SC, o procedimento legal é contactar imediatamente a <strong>Polícia Militar Ambiental (190)</strong> ou a <strong>Secretaria de Meio Ambiente (SEMA)</strong>. O resgate técnico garante o encaminhamento correto do animal para clínicas veterinárias parceiras ou centros de reabilitação biológica.</p>
+                </details>
+
+                <!-- Item 2: Transporte Urbano -->
+                <details class="accordion-item">
+                    <summary>Como funciona o transporte de animais em vias urbanas?</summary>
+                    <p>De acordo com o Código de Trânsito, é proibido transportar animais soltos na cabine, no colo ou do lado esquerdo do motorista (entre os braços/pernas). O transporte seguro deve ser feito utilizando caixas de transporte homologadas de tamanho adequado, cintos de segurança específicos para pets acoplados ao peitoral, ou grades divisórias no porta-malas, garantindo a estabilidade do veículo e a integridade do animal.</p>
+                </details>
+
+                <!-- Item 3: Denúncias de Maus-Tratos -->
+                <details class="accordion-item">
+                    <summary>Como posso denunciar casos de maus-tratos ou abandonment em Joinville?</summary>
+                    <p>As denúncias de maus-tratos (falta de abrigo, desnutrição, acorrentamento curto ou agressão) em Joinville podem ser registadas formalmente através da Ouvidoria da Prefeitura (<strong>Telefone 156</strong>) ou diretamente na <strong>Polícia Civil</strong> através do registo de um Boletim de Ocorrência (presencial ou online). Se o crime estiver a acontecer em flagrante, ligue para o <strong>190 da Polícia Militar</strong>.</p>
+                </details>
+
+                <!-- Item 4: Vacinação e Castração Pública -->
+                <details class="accordion-item">
+                    <summary>A prefeitura oferece serviços gratuitos de castração e vacinação?</summary>
+                    <p>Sim. O Centro de Bem-Estar Animal (CBEA) de Joinville mantém programas periódicos de castração gratuita focados em famílias de baixa renda (registadas no CadÚnico) e protetores independentes parceiros. A vacinação antirrábica é coordenada pela Vigilância em Saúde Ambiental (Zoonoses). Fique atento aos mutirões sazonais divulgados nos canais oficiais do município.</p>
+                </details>
+
+                <!-- Item 5: Encontrei ou Perdi um Pet -->
+                <details class="accordion-item">
+                    <summary>Perdi o meu animal de estimação ou encontrei um pet na rua. O que fazer?</summary>
+                    <p>Se perdeu um animal, clique no botão <strong>🚨 Pet Perdido</strong> no cabeçalho do nosso site para registar o alerta que será enviado à nossa rede comunitária. Se encontrou um animal doméstico na rua, verifique se ele possui coleira com identificação. Caso não possua, tire fotos nítidas e publique no nosso mural indicando o local exato (bairro/rua) para localizarmos os tutores originais.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SEÇÃO D: FICHA DE INTERESSE E COLABORAÇÃO (ATUALIZADA COM 3 CARDS)
+             ========================================================================== -->
+       <section id="cadastro" class="content-section highlight-bg" style="padding: 60px 20px;">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <h2><span>D</span> Como Ajudar</h2>
+                <p>Escolha uma das modalidades abaixo para apoiar a nossa rede de proteção animal em Joinville.</p>
+            </div>
+            
+            <style>
+                /* Estilo padrão dos cards no modo claro */
+                .card-colaborar {
+                    background: #ffffff; 
+                    border: 1px solid #ebdcd0; 
+                    border-radius: 8px; 
+                    padding: 30px; 
+                    text-align: center; 
+                    display: flex; 
+                    flex-direction: column; 
+                    justify-content: space-between; 
+                    box-shadow: 0 4px 15px rgba(10, 54, 120, 0.05); 
+                    box-sizing: border-box;
+                    transition: background-color 0.2s, border-color 0.2s;
+                }
+
+                /* Suporte ao Modo Escuro / Contraste */
+                html.modo-contraste .card-colaborar,
+                body.modo-contraste .card-colaborar {
+                    background: #161b22 !important;
+                    border-color: #30363d !important;
+                }
+
+                html.modo-contraste .card-colaborar h3 {
+                    color: #ffffff !important;
+                }
+
+                html.modo-contraste .card-colaborar p {
+                    color: #c9d1d9 !important;
+                }
+            </style>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; width: 100%;">
+                
+                <!-- CARD 1: LAR TEMPORÁRIO -->
+                <div class="card-colaborar">
+                    <div>
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🏠</div>
+                        <h3 style="color: #0a3678; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; font-family: 'Inter', sans-serif;">Lar Temporário</h3>
+                        <p style="color: #5c646c; font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; font-family: 'Inter', sans-serif;">Ofereça um espaço seguro ou cadastre seu interesse para acolher um animal resgatado de forma temporária ou definitiva.</p>
+                    </div>
+                    <a href="lar-temporario.html" style="background: #0a3678; color: #ffffff; text-decoration: none; padding: 14px 20px; font-weight: 700; font-size: 14px; border-radius: 6px; display: block; font-family: 'Inter', sans-serif;">Quero Acolher / Ser Lar Temporário</a>
+                </div>
+
+                <!-- CARD 2: VETERINÁRIOS VOLUNTÁRIOS -->
+                <div class="card-colaborar">
+                    <div>
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🩺</div>
+                        <h3 style="color: #0a3678; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; font-family: 'Inter', sans-serif;">Veterinários Voluntários</h3>
+                        <p style="color: #5c646c; font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; font-family: 'Inter', sans-serif;">Encontre profissionais parceiros na região de Joinville ou cadastre seu perfil para oferecer consultas e exames solidários.</p>
+                    </div>
+                    <a href="veterinarios-proximos.html" style="background: #0a3678; color: #ffffff; text-decoration: none; padding: 14px 20px; font-weight: 700; font-size: 14px; border-radius: 6px; display: block; font-family: 'Inter', sans-serif;">Ver Veterinários Próximos</a>
+                </div>
+
+                <!-- NOVO CARD 3: CADASTRAR ANIMAL -->
+                <div class="card-colaborar">
+                    <div>
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🐾</div>
+                        <h3 style="color: #0a3678; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; font-family: 'Inter', sans-serif;">Cadastrar Animal</h3>
+                        <p style="color: #5c646c; font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; font-family: 'Inter', sans-serif;">Resgatou um bichinho ou conhece alguém que precisa doar com responsabilidade? Divulgue ele na nossa lista de bairros.</p>
+                    </div>
+                    <a href="cadastrar-animal.html" style="background: #0a3678; color: #ffffff; text-decoration: none; padding: 14px 20px; font-weight: 700; font-size: 14px; border-radius: 6px; display: block; font-family: 'Inter', sans-serif;">Cadastrar e Divulgar Pet</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modal-ong">
+        <div class="modal-box">
+            <h3>Registo Institucional (ONG / Empresa)</h3>
+            <p>Conforme diretrizes, perfis corporativos necessitam de validação jurídica cadastral.</p>
+            <form onsubmit="event.preventDefault(); fecharModais(); alert('Perfil de ONG submetido para validação corporativa!');">
+                <div class="input-block">
+                    <label>Razão Social / Nome da Instituição</label>
+                    <input type="text" required placeholder="Digite o nome oficial da ONG">
+                </div>
+                <div class="input-block">
+                    <label>CNPJ Corporativo</label>
+                    <input type="text" required placeholder="00.000.000/0001-00">
+                </div>
+                <div class="input-block">
+                    <label>Endereço Empresarial Físico</label>
+                    <input type="text" required placeholder="Rua, Número, Bairro, Joinville - SC">
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-send">Finalizar Registo</button>
+                    <button type="button" class="btn-login btn-pf btn-close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>Associação Pata Amiga Joinville</strong></p>
+            <p>CNPJ Oficial: 24.810.365/0001-92 | E-mail: contato@pataamigajoinville.org</p>
+            <p>Sede Administrativa: Rua Otto Boehm, 420 - América, Joinville - SC, CEP 89201-700</p>
+            <p style="margin-top: 15px; font-size: 12px; opacity: 0.7;">&copy; 2026 Pata Amiga. Todos os direitos reservados à proteção animal e fauna silvestre.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. CARREGA A NAVBAR DINÂMICA
+            fetch('navbar.html')
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                    
+                    // Configura o botão de modo escuro/contraste
+                    document.getElementById('btn-contraste')?.addEventListener('click', () => {
+                        document.body.classList.toggle('modo-contraste');
+                    });
+                })
+                .catch(err => console.error("Erro ao carregar a navbar:", err));
+
+
+            // 2. CARREGA OS ANIMAIS E ATIVA OS FILTROS DEPOIS
+            fetch('animais.html')
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById('pet-grid-placeholder').innerHTML = html;
+                    inicializarSistemaDeFiltros();
+                })
+                .catch(err => console.error("Erro ao carregar os animais:", err));
+        });
+
+        // 3. FUNÇÃO COMPLETA DE PESQUISA E FILTRAGEM
+        function inicializarSistemaDeFiltros() {
+            const inputPesquisa = document.querySelector('input[placeholder*="Pesquise"]');
+            const selects = document.querySelectorAll('select');
+            
+            const selectEspecie = selects[0];
+            const selectPorte = selects[1];
+            const selectIdade = selects[2];
+            
+            const cards = document.querySelectorAll('.pet-card');
+
+            if (!cards.length) return;
+
+            function normalizarTexto(texto) {
+                if (!texto) return '';
+                return texto
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .trim();
+            }
+
+            function filtrar() {
+                const termoPesquisa = inputPesquisa ? normalizarTexto(inputPesquisa.value) : '';
+                const especieSelecionada = selectEspecie ? normalizarTexto(selectEspecie.value) : 'todos';
+                const porteSelecionado = selectPorte ? normalizarTexto(selectPorte.value) : 'todos';
+                const idadeSelecionada = selectIdade ? normalizarTexto(selectIdade.value) : 'todos';
+
+                cards.forEach(card => {
+                    const nomeAnimal = normalizarTexto(card.getAttribute('data-nome') || '');
+                    const especieAnimal = normalizarTexto(card.getAttribute('data-especie') || '');
+                    const porteAnimal = normalizarTexto(card.getAttribute('data-porte') || '');
+                    const idadeAnimal = normalizarTexto(card.getAttribute('data-idade') || '');
+
+                    const bateNome = nomeAnimal.includes(termoPesquisa);
+                    
+                    const bateEspecie = especieSelecionada === 'todos' || 
+                                        especieSelecionada === 'todas as especies' || 
+                                        especieSelecionada === '' ||
+                                        especieAnimal === especieSelecionada ||
+                                        (especieSelecionada === 'gato' && especieAnimal === 'gato') ||
+                                        (especieSelecionada === 'caes' && especieAnimal === 'cao') ||
+                                        (especieSelecionada === 'cao' && especieAnimal === 'cao');
+                                        
+                    const batePorte = porteSelecionado === 'todos' || 
+                                      porteSelecionado === 'todos os portes' || 
+                                      porteSelecionado === '' ||
+                                      porteAnimal === porteSelecionado;
+                                      
+                    const bateIdade = idadeSelecionada === 'todos' || 
+                                      idadeSelecionada === 'todas as idades' || 
+                                      idadeSelecionada === '' ||
+                                      idadeAnimal === idadeSelecionada;
+
+                    if (bateNome && bateEspecie && batePorte && bateIdade) {
+                        card.style.setProperty('display', 'flex', 'important');
+                    } else {
+                        card.style.setProperty('display', 'none', 'important');
+                    }
+                });
+            }
+
+            if (inputPesquisa) inputPesquisa.addEventListener('input', filtrar);
+            if (selectEspecie) selectEspecie.addEventListener('change', filtrar);
+            if (selectPorte) selectPorte.addEventListener('change', filtrar);
+            if (selectIdade) selectIdade.addEventListener('change', filtrar);
+
+            filtrar();
+        }
+    </script>
+</body>
+</html>
